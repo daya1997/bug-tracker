@@ -6,26 +6,41 @@ pipeline {
             agent {
                 docker {
                     image 'golang:1.20'
-            args '--network host'
+                    args '--network host'
                 }
             }
 
             steps {
                 dir('bugtracker-backend') {
-                  sh '''
-                echo "Checking Go version"
-                go version
+                    sh '''
+                        echo "Checking Go Version"
+                        go version
 
-                echo "Downloading dependencies"
-                go mod download
+                        echo "Downloading Dependencies"
+                        go mod download
 
-                echo "Verifying dependencies"
-                go mod verify
+                        echo "Verifying Dependencies"
+                        go mod verify
 
-                echo "Running Backend Unit Tests"
-                go test -v ./...
-            '''
+                        echo "Running Backend Unit Tests"
+                        go test -v ./...
+                    '''
+                }
             }
         }
     }
-}       
+
+    post {
+        success {
+            echo 'Backend Unit Tests Passed Successfully!'
+        }
+
+        failure {
+            echo 'Backend Unit Test Pipeline Failed!'
+        }
+
+        always {
+            echo 'Pipeline Execution Completed!'
+        }
+    }
+}
