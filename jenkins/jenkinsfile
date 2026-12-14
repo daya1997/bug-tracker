@@ -1,0 +1,13 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Hello') {
+            steps {
+                echo 'Hello World'
+                sh 'echo "Hello Jenkins"' // Note: removed the trailing period outside the quotes
+                sh 'date'
+            }
+        }
+    }
+}
