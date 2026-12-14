@@ -11,8 +11,14 @@ pipeline {
             }
 
             steps {
-                dir('bug-tracker/backend') {
-                   sh 'go test -v ./...'
+                dir('bugtracker-backend') {
+                   sh '''
+                pwd
+                ls -la
+                go version
+                go mod download
+                go test -v ./...
+            '''
                 }
             }
         }
