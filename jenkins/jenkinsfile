@@ -3,6 +3,13 @@ pipeline {
 
     stages {
         stage('Unit Tests Backend') {
+            agent {
+                docker {
+                    image 'golang:1.20'
+                    args '-v /var/run/docker.sock:/var/run/docker.sock'
+                }
+            }
+
             steps {
                 dir('bug-tracker/backend') {
                    sh 'go test -v ./...'
