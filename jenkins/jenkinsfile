@@ -6,20 +6,25 @@ pipeline {
             agent {
                 docker {
                     image 'golang:1.20'
-                    args '-v /var/run/docker.sock:/var/run/docker.sock'
+            args '--network host'
                 }
             }
 
             steps {
                 dir('bugtracker-backend') {
-                   sh '''
-                pwd
-                ls -la
+                  sh '''
+                echo "Checking Go version"
                 go version
+
+                echo "Downloading dependencies"
                 go mod download
+
+                echo "Verifying dependencies"
+                go mod verify
+
+                echo "Running Backend Unit Tests"
                 go test -v ./...
             '''
-                }
             }
         }
     }
